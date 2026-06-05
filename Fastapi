@@ -1,0 +1,18 @@
+from fastapi import FastAPI
+
+app = FastAPI()
+
+expenses = []
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.post("/expenses")
+def add_expense(expense: dict):
+    expenses.append(expense)
+    return {"message": "Expense Added"}
+
+@app.get("/expenses")
+def get_expenses():
+    return expenses

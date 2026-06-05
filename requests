@@ -1,0 +1,40 @@
+import streamlit as st
+import requests
+import pandas as pd
+
+st.title("Expense Tracker")
+
+menu = st.sidebar.selectbox(
+    "Menu",
+    ["Dashboard", "Add Expense"]
+)
+
+if menu == "Add Expense":
+
+    amount = st.number_input("Amount")
+    category = st.text_input("Category")
+
+    if st.button("Add Expense"):
+
+        requests.post(
+            "http://127.0.0.1:8000/expenses",
+            json={
+                "amount": amount,
+                "category": category
+            }
+        )
+
+        st.success("Expense Added")
+
+if menu == "Dashboard":
+
+    data = requests.get(
+        "http://127.0.0.1:8000/expenses"
+    ).json()
+
+    if data:
+        df = pd.DataFrame(data)
+
+        st.dataframe(df)
+
+        st.bar_chart(df["amount"])
